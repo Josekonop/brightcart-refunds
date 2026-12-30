@@ -6,11 +6,19 @@ const money = (n) =>
 
 const decided = requests.map((r) => ({ ...r, ...decide(r) }));
 
+const STATUSES = [
+  { status: "Approved", label: "Approved automatically", style: "approved" },
+  { status: "Needs manager", label: "Needs manager", style: "manager" },
+  { status: "Rejected", label: "Rejected", style: "rejected" },
+];
+const styleOf = (status) => STATUSES.find((s) => s.status === status).style;
+
 function renderSummary() {
-  const approved = decided.filter((r) => r.status === "Approved");
-  const total = approved.reduce((sum, r) => sum + r.amount, 0);
-  document.getElementById("summary").innerHTML = `
-    <div class="card approved"><span>Approved automatically</span><strong>${money(total)}</strong><small>${approved.length} requests</small></div>`;
+  document.getElementById("summary").innerHTML = STATUSES.map(({ status, label, style }) => {
+    const matching = decided.filter((r) => r.status === status);
+    const total = matching.reduce((sum, r) => sum + r.amount, 0);
+    return `<div class="card ${style}"><span>${label}</span><strong>${money(total)}</strong><small>${matching.length} requests</small></div>`;
+  }).join("");
 }
 
 function renderTable() {
@@ -22,7 +30,8 @@ function renderTable() {
         <td>${r.item}${r.finalSale ? ' <em>Final sale</em>' : ""}</td>
         <td>${money(r.amount)}</td>
         <td>${daysSinceDelivery(r)}</td>
-        <td><b class="badge approved">${r.status}</b></td>
+        <td><b class="badge ${styleOf(r.status)}">${r.status}</b></td>
+        <td>${r.reason}</td>
       </tr>`)
     .join("");
 }

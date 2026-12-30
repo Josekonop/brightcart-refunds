@@ -16,3 +16,7 @@ tr:last-child td { border-bottom: 0; }
 td em { font-size: 12px; font-style: normal; color: #5b6472; background: #edf0f3; border-radius: 4px; padding: 2px 6px; }
 .badge { font-size: 13px; border-radius: 4px; padding: 3px 8px; white-space: nowrap; }
 .badge.approved { color: #125c38; background: #dcf3e6; }
+.card.manager strong { color: #8a5200; }
+.card.rejected strong { color: #a82a2a; }
+.badge.manager { color: #764600; background: #fdeecb; }
+.badge.rejected { color: #922020; background: #fbe1e1; }
